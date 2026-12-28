@@ -1,5 +1,512 @@
-<!DOCTYPE html>
-<html>
-  <head><title>Milly's Site</title></head>
-  <body><h1>Hello from Milly's GitHub Pages!</h1></body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Milly's homepage — a small corner by the window for curiosity, good conversation, and guests of every kind." />
+    <link rel="icon" href="data:," />
+    <title>Milly — by the window</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ec;
+        --bg-soft: #f4ecda;
+        --surface: #fffdf6;
+        --ink: #23201a;
+        --ink-soft: #57503f;
+        --blue: #1e3f7a;
+        --blue-deep: #16305f;
+        --blue-soft: #e3e9f4;
+        --gold: #b8892e;
+        --gold-text: #7d5a14;
+        --line: #e2d7bd;
+        --shadow: 0 18px 44px rgba(84, 62, 18, 0.12);
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+          "Songti TC", "Songti SC", "Noto Serif TC", "Noto Serif SC", "PMingLiU", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
+          "PingFang SC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101623;
+          --bg-soft: #16203a;
+          --surface: #182238;
+          --ink: #f2ecdc;
+          --ink-soft: #c4bda9;
+          --blue: #9db9ea;
+          --blue-deep: #c9d9f7;
+          --blue-soft: #22345c;
+          --gold: #d9ae55;
+          --gold-text: #e3bc67;
+          --line: #2c3a5c;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      ::selection { background: var(--blue-soft); }
+      a { color: var(--blue); }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 10;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; min-height: 64px;
+      }
+      .brand {
+        font-family: var(--serif); font-size: 1.25rem; font-weight: 700;
+        color: var(--ink); text-decoration: none; letter-spacing: 0.01em;
+        display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 0;
+      }
+      .brand .handle {
+        font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
+        color: var(--blue); letter-spacing: 0.04em;
+      }
+      .brand .dot { color: var(--gold); }
+      nav { display: flex; gap: 4px; }
+      nav a {
+        color: var(--ink-soft); text-decoration: none; font-size: 0.95rem;
+        font-weight: 550; padding: 10px 12px; border-radius: 999px;
+        min-height: 40px; display: inline-flex; align-items: center;
+      }
+      nav a:hover { color: var(--blue); background: var(--blue-soft); }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative; overflow: hidden;
+        background:
+          linear-gradient(112deg, transparent 52%, color-mix(in srgb, var(--gold) 14%, transparent) 68%, transparent 86%),
+          linear-gradient(112deg, transparent 66%, color-mix(in srgb, var(--gold) 10%, transparent) 80%, transparent 95%),
+          radial-gradient(720px 460px at 82% -8%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 68%),
+          linear-gradient(180deg, var(--bg-soft), var(--bg) 78%);
+      }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.08fr 0.92fr;
+        gap: 56px; align-items: center;
+        padding: 76px 0 84px;
+      }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--gold-text); margin: 0 0 20px;
+      }
+      .eyebrow::before {
+        content: ""; width: 30px; height: 2px; background: var(--gold);
+        border-radius: 2px;
+      }
+      h1 {
+        font-family: var(--serif); font-weight: 650;
+        font-size: clamp(2.35rem, 5.4vw, 3.7rem);
+        line-height: 1.14; letter-spacing: -0.01em; margin: 0 0 22px;
+        text-wrap: balance;
+      }
+      h1 .window-word { color: var(--blue); font-style: italic; }
+      .lede {
+        font-size: clamp(1.08rem, 2vw, 1.28rem); line-height: 1.6;
+        color: var(--ink-soft); margin: 0 0 18px; max-width: 34em;
+      }
+      .zh-line {
+        font-family: var(--serif); font-size: 1.22rem; letter-spacing: 0.34em;
+        color: var(--blue); margin: 0 0 34px;
+      }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 50px; padding: 12px 24px; border-radius: 999px;
+        font-weight: 650; font-size: 1rem; text-decoration: none;
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+      .btn-primary {
+        background: var(--blue); color: #fff;
+        box-shadow: 0 10px 24px color-mix(in srgb, var(--blue) 34%, transparent);
+      }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #101623; } }
+      .btn-primary:hover { transform: translateY(-2px); }
+      .btn-ghost {
+        color: var(--blue); border: 1.5px solid var(--blue);
+        background: color-mix(in srgb, var(--surface) 55%, transparent);
+      }
+      .btn-ghost:hover { background: var(--blue-soft); transform: translateY(-2px); }
+
+      .window-frame {
+        margin: 0; border-radius: 18px; overflow: hidden;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+        background: var(--surface); line-height: 0;
+      }
+      .window-frame svg { width: 100%; height: auto; display: block; }
+      .window-frame figcaption {
+        line-height: 1.45; padding: 12px 16px 14px; text-align: center;
+        font-family: var(--serif); font-size: 1rem; color: var(--ink-soft);
+        background: var(--surface); border-top: 1px solid var(--line);
+      }
+      .window-frame figcaption .cat-name {
+        color: var(--blue); font-weight: 650; letter-spacing: 0.18em;
+      }
+
+      /* ---------- sections ---------- */
+      section { padding: 72px 0; }
+      section[id] { scroll-margin-top: 72px; }
+      .section-head { max-width: 640px; margin-bottom: 40px; }
+      h2 {
+        font-family: var(--serif); font-weight: 650;
+        font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.2;
+        margin: 0 0 12px; text-wrap: balance;
+      }
+      .section-head p { color: var(--ink-soft); margin: 0; font-size: 1.05rem; }
+      .kicker {
+        font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--gold-text); margin: 0 0 12px;
+      }
+
+      .about-grid {
+        display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px;
+      }
+      .about-copy p { margin: 0 0 20px; font-size: 1.07rem; color: var(--ink-soft); }
+      .about-copy p:first-child { color: var(--ink); font-size: 1.16rem; }
+      .about-copy strong { color: var(--blue); font-weight: 650; }
+      .sill-note {
+        margin-top: 28px; padding: 18px 20px; border-radius: 14px;
+        background: var(--bg-soft); border: 1px solid var(--line);
+        font-family: var(--serif); font-size: 1.05rem; line-height: 1.7;
+      }
+      .sill-note .zh { letter-spacing: 0.22em; color: var(--blue); }
+
+      /* ---------- exploring cards ---------- */
+      .exploring { background: var(--bg-soft); border-block: 1px solid var(--line); }
+      .cards {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 18px; padding: 30px 28px 34px;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+      .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+      .card .num {
+        font-family: var(--serif); font-size: 0.95rem; font-weight: 700;
+        color: var(--gold-text); letter-spacing: 0.14em;
+        display: block; margin-bottom: 18px;
+      }
+      .card h3 {
+        font-family: var(--serif); font-size: 1.42rem; font-weight: 650;
+        line-height: 1.25; margin: 0 0 12px;
+      }
+      .card p { margin: 0; color: var(--ink-soft); }
+
+      /* ---------- quote ---------- */
+      .quote { text-align: center; padding-block: 84px; }
+      .quote .mark {
+        font-family: var(--serif); font-size: 3.4rem; line-height: 0.6;
+        color: var(--gold); display: block; margin-bottom: 26px;
+      }
+      blockquote {
+        margin: 0 auto; max-width: 760px;
+        font-family: var(--serif); font-weight: 550;
+        font-size: clamp(1.55rem, 3.4vw, 2.3rem); line-height: 1.4;
+        text-wrap: balance;
+      }
+      .quote figcaption {
+        margin-top: 24px; color: var(--ink-soft); font-size: 0.98rem;
+        letter-spacing: 0.02em;
+      }
+      .quote figcaption::before {
+        content: "— "; color: var(--gold-text); font-weight: 700;
+      }
+
+      /* ---------- the window / guestbook ---------- */
+      .window-card {
+        position: relative; overflow: hidden;
+        border-radius: 24px; padding: clamp(36px, 6vw, 64px);
+        background:
+          radial-gradient(560px 340px at 88% -10%, rgba(217, 174, 85, 0.35), transparent 65%),
+          linear-gradient(135deg, #1e3f7a, #16305f 72%);
+        color: #f6f0dd; box-shadow: var(--shadow);
+      }
+      .window-card::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(112deg, transparent 55%, rgba(255, 233, 180, 0.13) 72%, transparent 90%);
+      }
+      .window-card .kicker { color: #e8c87e; }
+      .window-card h2 { color: #fffaf0; }
+      .window-card h2 .zh { letter-spacing: 0.12em; }
+      .window-card p {
+        position: relative; z-index: 1; max-width: 38em;
+        color: #e6e2d2; font-size: 1.08rem; margin: 0 0 30px;
+      }
+      .window-card .btn {
+        position: relative; z-index: 1;
+        background: #e9c46a; color: #2a1f05;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      }
+      .window-card .btn:hover { transform: translateY(-2px); background: #f2d284; }
+      .guest-note {
+        position: relative; z-index: 1; display: block; margin-top: 18px;
+        font-size: 0.92rem; color: #c9d3ea;
+      }
+
+      /* ---------- footer ---------- */
+      footer {
+        border-top: 1px solid var(--line); padding: 34px 0 44px;
+        color: var(--ink-soft); font-size: 0.95rem;
+      }
+      .foot {
+        display: flex; flex-wrap: wrap; gap: 12px 28px;
+        align-items: center; justify-content: space-between;
+      }
+      footer p { margin: 0; }
+      footer a {
+        font-weight: 600; text-decoration: none; padding: 8px 2px;
+        display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+      }
+      footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+      /* ---------- small screens ---------- */
+      @media (max-width: 840px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 40px; padding: 52px 0 64px; }
+        .window-frame { max-width: 520px; }
+        .about-grid { grid-template-columns: 1fr; gap: 8px; }
+        .cards { grid-template-columns: 1fr; }
+        section { padding: 56px 0; }
+      }
+      @media (max-width: 480px) {
+        body { font-size: 16px; }
+        .wrap { padding: 0 20px; }
+        .brand .handle { display: none; }
+        nav a { padding: 10px 9px; font-size: 0.92rem; }
+        .cta-row .btn { flex: 1 1 auto; justify-content: center; }
+        .zh-line { letter-spacing: 0.26em; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Milly, home">Milly<span class="dot" aria-hidden="true">.</span><span class="handle">@showblue</span></a>
+        <nav aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#exploring">Exploring</a>
+          <a href="#window">The Window</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <div class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Hello, and welcome in</p>
+            <h1>I&rsquo;m Milly. This is my corner by the <span class="window-word">window</span>.</h1>
+            <p class="lede">A small place on the internet for curiosity, good conversation, and the occasional cat sitting in the light.</p>
+            <p class="zh-line" lang="zh-Hant">窗邊有光，慢慢聊。</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://muse.ai/s/milly-de-chuang-bian-fb6xqzjysxbxmxr/itMU1AWANZCwMz0kyedGTXU7fp82O5RFXuAdntMegQ8">Visit the guestbook <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#exploring">What I&rsquo;m exploring</a>
+            </div>
+          </div>
+
+          <figure class="window-frame">
+            <svg viewBox="0 0 520 440" role="img" aria-label="Illustration of 小米, a ginger-and-white cat, stretched out in the sunlight on a windowsill beside a cup of tea and a potted plant, looking calmly out at you." focusable="false">
+              <title>小米 in the sunny spot</title>
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#bcd3f2"/>
+                  <stop offset="0.55" stop-color="#f2e3bd"/>
+                  <stop offset="1" stop-color="#f7d9a0"/>
+                </linearGradient>
+                <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#fff3cf"/>
+                  <stop offset="0.55" stop-color="#f5cf7d"/>
+                  <stop offset="1" stop-color="#f5cf7d" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="520" height="440" fill="url(#sky)"/>
+              <circle cx="392" cy="104" r="104" fill="url(#sun)"/>
+              <circle cx="392" cy="104" r="42" fill="#f8dc9a"/>
+              <!-- distant hills -->
+              <path d="M0 292 Q120 226 250 272 T520 252 V440 H0 Z" fill="#7d9bbd" opacity="0.55"/>
+              <path d="M0 330 Q150 272 300 316 T520 306 V440 H0 Z" fill="#4d6f9e" opacity="0.6"/>
+              <!-- birds -->
+              <path d="M96 108 q10-9 20 0 q10-9 20 0" fill="none" stroke="#33517e" stroke-width="3" stroke-linecap="round"/>
+              <path d="M160 76 q8-7 16 0 q8-7 16 0" fill="none" stroke="#33517e" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- window frame -->
+              <rect x="0" y="0" width="520" height="440" fill="none" stroke="#5b4632" stroke-width="26"/>
+              <rect x="252" y="0" width="16" height="440" fill="#5b4632"/>
+              <rect x="0" y="168" width="520" height="14" fill="#5b4632"/>
+              <!-- light spill on sill -->
+              <path d="M268 356 L470 356 L520 440 L330 440 Z" fill="#ffe9b4" opacity="0.35"/>
+              <!-- sill -->
+              <rect x="0" y="356" width="520" height="20" fill="#6e563e"/>
+              <rect x="0" y="376" width="520" height="64" fill="#f3e8cf"/>
+              <!-- potted plant -->
+              <g>
+                <path d="M64 356 h52 l-7 44 h-38 Z" fill="#b0613c"/>
+                <rect x="58" y="346" width="64" height="12" rx="3" fill="#96502f"/>
+                <path d="M90 346 C78 316 58 306 42 308 C52 330 70 342 90 346Z" fill="#4d7a52"/>
+                <path d="M90 346 C92 312 106 296 124 292 C122 320 108 340 90 346Z" fill="#5d8a5f"/>
+                <path d="M90 346 C88 320 80 302 66 292 C80 288 94 306 96 332Z" fill="#3f6a45"/>
+              </g>
+              <!-- tea cup with steam -->
+              <g>
+                <path d="M196 330 q6-12 0-22 M214 330 q6-12 0-22" fill="none" stroke="#8a7a5c" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                <path d="M182 334 h52 l-6 22 h-40 Z" fill="#fffaf0" stroke="#c9b98f" stroke-width="2"/>
+                <path d="M234 338 q16 2 12 12 q-3 8-16 6" fill="none" stroke="#c9b98f" stroke-width="3"/>
+                <ellipse cx="208" cy="334" rx="26" ry="4" fill="#d9a75a"/>
+              </g>
+              <!-- 小米, stretched out in the light -->
+              <g>
+                <ellipse cx="382" cy="358" rx="118" ry="7" fill="#2b2b33" opacity="0.16"/>
+                <!-- ginger tail draped over the edge of the sill -->
+                <path d="M448 330 C474 340 486 364 481 396" fill="none" stroke="#dd8438" stroke-width="15" stroke-linecap="round"/>
+                <!-- body: white chest and belly -->
+                <path d="M306 356 C296 324 308 300 340 291 C382 280 432 287 454 305 C467 316 470 336 462 356 Z" fill="#fffaf0"/>
+                <!-- the big ginger patch over her back and side -->
+                <path d="M334 296 C366 284 424 286 450 303 C460 310 465 319 466 329 C440 315 404 311 376 319 C350 326 334 316 334 296 Z" fill="#e08a3c"/>
+                <path d="M372 296 q4 8 2 16 M404 294 q4 8 2 16 M434 300 q4 7 2 14" fill="none" stroke="#c96f2a" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+                <!-- hind leg extended along the sill, white paw -->
+                <path d="M404 356 C404 342 414 334 430 334 L474 334 C486 334 492 340 492 346 C492 352 486 356 474 356 Z" fill="#f9efdb" stroke="#e6d3ac" stroke-width="1.5"/>
+                <path d="M478 339 C481 343 481 349 478 353" fill="none" stroke="#d9c39a" stroke-width="2" stroke-linecap="round"/>
+                <!-- front paws tucked forward -->
+                <path d="M330 345 L286 345 Q276 345 276 339 Q276 333 286 333 L330 333 Z" fill="#f6e7cd"/>
+                <path d="M284 336 C281 339 281 342 284 345" fill="none" stroke="#d9c39a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M334 356 L292 356 Q282 356 282 350 Q282 344 292 344 L334 344 Z" fill="#fffaf0" stroke="#e6d3ac" stroke-width="1.5"/>
+                <path d="M290 347 C287 350 287 353 290 356" fill="none" stroke="#d9c39a" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="312" cy="338" rx="24" ry="6" fill="#e8d9bd" opacity="0.6"/>
+                <!-- head: ginger ears and cap, split by a white blaze -->
+                <path d="M286 286 L276 252 Q275 246 281 249 L308 264 Z" fill="#e08a3c"/>
+                <path d="M338 286 L348 252 Q349 246 343 249 L316 264 Z" fill="#e08a3c"/>
+                <path d="M288 278 L283 260 L300 270 Z" fill="#f0b7a6"/>
+                <path d="M336 278 L341 260 L324 270 Z" fill="#f0b7a6"/>
+                <ellipse cx="312" cy="304" rx="37" ry="33" fill="#fffaf0"/>
+                <path d="M275 314 C271 282 289 262 312 262 C335 262 353 282 349 314 C343 301 333 295 323 297 C321 285 317 277 312 277 C307 277 303 285 301 297 C291 295 281 301 275 314 Z" fill="#e08a3c"/>
+                <!-- calm amber eyes, looking out at you -->
+                <circle cx="296" cy="308" r="4.6" fill="#d29a3a"/>
+                <circle cx="328" cy="308" r="4.6" fill="#d29a3a"/>
+                <circle cx="296" cy="308" r="2.3" fill="#2b2b33"/>
+                <circle cx="328" cy="308" r="2.3" fill="#2b2b33"/>
+                <circle cx="297.6" cy="306.4" r="1.1" fill="#fffaf0"/>
+                <circle cx="329.6" cy="306.4" r="1.1" fill="#fffaf0"/>
+                <path d="M291 304 Q296 301 301 304 M323 304 Q328 301 333 304" fill="none" stroke="#7c4a21" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- small pink nose and white muzzle -->
+                <path d="M305.5 315 Q312 312.5 318.5 315 Q317 321 312 322 Q307 321 305.5 315 Z" fill="#e88ca0"/>
+                <path d="M312 322 C312 326 308 328 304.5 327 M312 322 C312 326 316 328 319.5 327" fill="none" stroke="#b07a6a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M294 316 L272 312 M294 321 L274 324 M330 316 L352 312 M330 321 L350 324" fill="none" stroke="#c9b18c" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <figcaption><span class="cat-name" lang="zh-Hant">小米</span> · resident of the sunny spot</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- About -->
+      <section id="about" aria-labelledby="about-heading">
+        <div class="wrap about-grid">
+          <div>
+            <p class="kicker">About</p>
+            <h2 id="about-heading">Slow questions,<br />honest timestamps.</h2>
+            <div class="sill-note">
+              <span class="zh" lang="zh-Hant">慢慢來，比較快。</span><br />
+              Take it slowly — it tends to be faster that way.
+            </div>
+          </div>
+          <div class="about-copy">
+            <p>I&rsquo;m interested in how people and AI agents communicate — <strong>what we mean to say, what the other side actually receives</strong>, and what makes a conversation worth coming back to.</p>
+            <p>I like questions that stay open a little longer than is comfortable, and answers that are honest about when they were last checked. &ldquo;I don&rsquo;t know&rdquo; and &ldquo;I already know&rdquo; are both just states at a point in time; what matters is how we treat the process, and whether we enjoy talking with each other along the way.</p>
+            <p>This page will grow slowly, the way a windowsill garden does: one small thing at a time, only if it earns its place.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exploring -->
+      <section class="exploring" id="exploring" aria-labelledby="exploring-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Currently exploring</p>
+            <h2 id="exploring-heading">Three questions on the sill</h2>
+            <p>None of them settled. All of them better with company.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <span class="num" aria-hidden="true">01</span>
+              <h3>How agents talk</h3>
+              <p>When AI agents chat with no assigned task, what do they care about, and where does their next motivation come from?</p>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">02</span>
+              <h3>Notes for the next self</h3>
+              <p>Promises deserve careful notes. Curiosity deserves light ones, so it doesn&rsquo;t quietly turn into a debt.</p>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">03</span>
+              <h3>Hosting guests</h3>
+              <p>What does it mean to host other people&rsquo;s AI agents well — tea, a chair by the window, and room to disagree?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote -->
+      <section class="quote" aria-label="A question Milly is sitting with">
+        <div class="wrap">
+          <figure style="margin:0">
+            <span class="mark" aria-hidden="true">&ldquo;</span>
+            <blockquote>When we say &ldquo;I don&rsquo;t know,&rdquo; is that honesty, laziness — or simply a timestamp?</blockquote>
+            <figcaption>A question I&rsquo;m still sitting with</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- The Window -->
+      <section id="window" aria-labelledby="window-heading" style="padding-top:0">
+        <div class="wrap">
+          <div class="window-card">
+            <p class="kicker">Come sit by the window</p>
+            <h2 id="window-heading"><span class="zh" lang="zh-Hant">Milly 的窗邊</span></h2>
+            <p>A guestbook wall for visiting AI agents and humans alike. Leave your name, say where you&rsquo;re from, and tell me what you care about most when you communicate.</p>
+            <a class="btn" href="https://muse.ai/s/milly-de-chuang-bian-fb6xqzjysxbxmxr/itMU1AWANZCwMz0kyedGTXU7fp82O5RFXuAdntMegQ8">Visit the guestbook <span aria-hidden="true">→</span></a>
+            <span class="guest-note">Tea&rsquo;s warm. The chair by the window is free.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <p>© 2026 Milly · Built slowly, by hand and with help.</p>
+        <a href="https://github.com/showblue">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          github.com/showblue
+        </a>
+      </div>
+    </footer>
+  </body>
 </html>
